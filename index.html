@@ -6,7 +6,7 @@
 <title>Rueda muerte repentina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* VOICE  suave y honesta, como un libro álbum que se lee acompañado
    IDEA   una doble página de libro ilustrado: a la izquierda la rueda-objeto, a la derecha el texto que revela
@@ -114,7 +114,7 @@ button:focus-visible,.link:focus-visible{outline:3px dashed var(--ochre)!importa
 .refs i{color:var(--ink)}
 footer{border-top:2px dashed var(--line)}
 @media(min-width:901px){.first{padding-block:clamp(16px,3vh,40px);min-height:min(100svh,980px);display:grid;align-items:center}
-.art{width:min(100%,760px,calc(100svh - 70px))}
+.art{width:min(100%,900px,calc(100svh - 32px))}
 .first .wrap{max-width:1480px;width:100%}
 h1{font-size:clamp(34px,3.2vw,46px)}
 .lede{font-size:15px;line-height:1.5;margin-top:6px}
@@ -122,12 +122,18 @@ h1{font-size:clamp(34px,3.2vw,46px)}
 .right header{padding-bottom:clamp(10px,2vh,18px)}
 .read small{font-size:19px}
 .read h2{font-size:clamp(34px,3.4vw,48px);margin-bottom:10px}
-.quote{font-size:clamp(20px,1.8vw,24px);min-height:2.9em;padding-top:14px}
+.quote{font-size:clamp(19px,1.6vw,23px);min-height:calc(5.7em + 18px);padding-top:14px}
+.spread{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.spread::before{left:56.52%}
+.first::before{left:calc(50% + .0652*min(100% - 2*max(5vw,16px),1480px))}
+.right{align-content:center}
+.foot .hint{display:none}
+.stage{inset:3.5%}
 .props button{padding:6px 14px}
 .time button{min-height:42px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}}
 @media(max-width:900px){.first::before{inset:0}.flower{display:none}.nav,.foot{max-width:none}.spread{grid-template-columns:minmax(0,1fr);row-gap:22px}.pg{padding-inline:0}.left{order:2}.right{display:contents}.right header{order:1;padding:0 0 12px}.read{order:3}.time{order:4}.nav{order:5}.props{order:6}.foot{order:7;display:grid;gap:14px}.sp{display:none}.spread::before{display:none}.right{padding-top:0}.grid3,.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child,.refs>:first-child{grid-column:1/-1}}
-@media(max-width:600px){.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:0}.note{width:44%;top:-2%;left:14px;font-size:15px}.note svg{width:50%}.art{width:calc(100% + 24px);margin-inline:-12px}.stage{inset:6% 3% 0}.read h2{margin-bottom:10px}.leaf{width:30px}.edh{margin-bottom:6px}}
+@media(max-width:600px){.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:calc(5.7em + 18px)}.note{width:44%;top:-2%;left:14px;font-size:15px}.note svg{width:50%}.art{width:calc(100% + 24px);margin-inline:-12px}.stage{inset:6% 3% 0}.read h2{margin-bottom:10px}.leaf{width:30px}.edh{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -152,7 +158,7 @@ h1{font-size:clamp(34px,3.2vw,46px)}
 <header><h1>Rueda para una muerte repentina</h1><p class="lede">Para acompañar el duelo de niñas y niños.</p></header>
 <div class="props" role="group" aria-label="Propuesta">
 <button id="mA" aria-pressed="true">A · disco filtro</button>
-<button id="mB" aria-pressed="false">B · rueda de dos caras</button>
+<button id="mB" aria-pressed="false">B · dos caras</button>
 </div>
 <div class="read" aria-live="polite">
 <small id="rs">1 de 6</small>
@@ -223,8 +229,8 @@ h1{font-size:clamp(34px,3.2vw,46px)}
 </footer>
 <script>
 {
-const N=6,HA=30,R1=96,R2=256,RC=264,RD=294,RF=260,STEP=360/N;
-const INK='#2e2a26',PINK='#f0503c',CORN='#2468f0',PAPER='#fdfaf3',MR='#f0141e',MB='#1428eb';
+const N=6,HA=30,R1=84,R2=258,RC=264,RD=294,RF=260,STEP=360/N;
+const INK='#2e2a26',PINK='#f0503c',CORN='#28d7f0',PAPER='#fdfaf3',MR='#f0141e',MB='#1478ff';
 const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
 const mul=(a,f)=>'#'+hx(a).map((v,k)=>Math.round(v*hx(f)[k]/255).toString(16).padStart(2,'0')).join('');
 const pal=f=>f?{p:mul(PAPER,f),i:mul(INK,f),r:mul(PINK,f),b:mul(CORN,f)}:{p:PAPER,i:INK,r:PINK,b:CORN};
@@ -245,18 +251,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const P=(r,d)=>{const a=d*Math.PI/180;return (300+r*Math.sin(a)).toFixed(2)+' '+(300-r*Math.cos(a)).toFixed(2)};
 const fan=(a,b,h)=>`M${P(b,-h)}A${b} ${b} 0 0 1 ${P(b,h)}L${P(a,h)}A${a} ${a} 0 0 0 ${P(a,-h)}Z`;
 const circ=r=>`M${300-r} 300a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
-const SL=[210,190,170,150,130,110];
-const cap=r=>Math.max(8,Math.floor(2*r*Math.tan((HA-3)*Math.PI/180)/8.4));
+const SL=[213,191,169,147,125,103];
+const cap=r=>Math.max(8,Math.floor(2*r*Math.tan((HA-3)*Math.PI/180)/9.6));
 function wrap(t){const w=String(t).trim().split(/\s+/),out=[];let i=0;
  for(const r of SL){if(i>=w.length)break;let l=w[i++];const m=cap(r);while(i<w.length&&(l+' '+w[i]).length<=m)l+=' '+w[i++];out.push(l)}
  if(i<w.length&&out.length)out[out.length-1]+='…';return out}
-const lines=(arr,c)=>{const o=Math.floor((SL.length-arr.length)/2);return arr.map((l,k)=>`<text x="300" y="${300-SL[k+o]+5}" text-anchor="middle" font-family="Nunito" font-size="16" font-weight="700" fill="${c}">${esc(l)}</text>`).join('')};
+const lines=(arr,c)=>{const o=Math.floor((SL.length-arr.length)/2);return arr.map((l,k)=>`<text x="300" y="${300-SL[k+o]+5}" text-anchor="middle" font-family="Nunito" font-size="18" font-weight="800" fill="${c}">${esc(l)}</text>`).join('')};
 function content(p,f){const c=pal(f);
  let s=`<g class="cd"><circle cx="300" cy="300" r="${RD}" fill="${c.p}" stroke="${c.i}" stroke-width="2"/>`;
  data.forEach((d,i)=>{
   s+=`<g transform="rotate(${i*STEP} 300 300)"><path d="M${P(RD-2,STEP/2)}L${P(RC+4,STEP/2)}" stroke="${c.i}" stroke-width="1.6" stroke-linecap="round"/>`;
   s+=`<path id="${p}r${i}" d="M${P(276,-28)}A276 276 0 0 1 ${P(276,28)}" fill="none"/><text font-family="Patrick Hand" font-size="17" fill="${c.i}"><textPath href="#${p}r${i}" startOffset="50%" text-anchor="middle">${i+1} · ${esc(d[0])}</textPath></text>`;
-  s+=`<text x="300" y="${300-233}" text-anchor="middle" font-family="Patrick Hand" font-size="25" fill="${c.i}">${esc(d[0])}</text>`;
+  s+=`<text x="300" y="${300-233}" text-anchor="middle" font-family="Patrick Hand" font-size="28" fill="${c.i}">${esc(d[0])}</text>`;
   s+=`<g style="isolation:isolate">${lines(wrap(d[1]),c.b)}<g style="mix-blend-mode:multiply">${lines(wrap(d[2]),c.r)}</g></g></g>`});
  return s+'</g>'}
 function cover(p,label){
@@ -304,15 +310,15 @@ function flower(i){const c=TONE[i][1],h=96+i*30,top=292-h,L=12+i*6,W=5+i*2.2,sp=
  if(i>=4){const r=i===5?20:12,cx=i===5?160:170,cy=i===5?44:60;g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e6b23a" opacity="${i===5?1:.7}"/>`+(i===5?[...Array(8)].map((_,k)=>{const a=k*Math.PI/4;return `<path d="M${cx+Math.cos(a)*(r+6)} ${cy+Math.sin(a)*(r+6)}L${cx+Math.cos(a)*(r+14)} ${cy+Math.sin(a)*(r+14)}" stroke="#e6b23a" stroke-width="3" stroke-linecap="round"/>`}).join(''):'')}
  return `<svg viewBox="0 0 200 300"><defs><filter id="fw" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g class="in" filter="url(#fw)">${g}</g></svg>`}
 const later=()=>S.mode==='A'?(((Math.round(S.fr/180)%2)+2)%2===1):S.flip;
-const LAY={A:[['#f6efe1','1 · Tapa','Cartulina con la ventana calada.'],['linear-gradient(#f0141e 50%,#1428eb 50%)','2 · Disco filtro','Mica mitad roja, mitad azul. Una pestaña lo gira media vuelta.'],['#fdfaf3','3 · Contenido','Texto rojo y azul impresos uno encima del otro.'],['#d6a23f','Remache','Común a las tres capas.']],
- B:[['#f0141e','Tapa A','Mica roja fija en la ventana. Cartulina gruesa y opaca.'],['#fdfaf3','Contenido','Impreso por ambos lados: el ahora y lo que queda.'],['#1428eb','Tapa B','Mica azul fija en la ventana.'],['#d6a23f','Remache','El mismo de siempre. El después está, literalmente, al otro lado.']]};
+const LAY={A:[['#f6efe1','1 · Tapa','Cartulina con la ventana calada.'],['linear-gradient(#f0141e 50%,#1478ff 50%)','2 · Disco filtro','Mica mitad roja, mitad azul. Una pestaña lo gira media vuelta.'],['#fdfaf3','3 · Contenido','Texto rojo y azul impresos uno encima del otro.'],['#d6a23f','Remache','Común a las tres capas.']],
+ B:[['#f0141e','Tapa A','Mica roja fija en la ventana. Cartulina gruesa y opaca.'],['#fdfaf3','Contenido','Impreso por ambos lados: el ahora y lo que queda.'],['#1478ff','Tapa B','Mica azul fija en la ventana.'],['#d6a23f','Remache','El mismo de siempre. El después está, literalmente, al otro lado.']]};
 function build(){
  if(S.mode==='A'){$('f1').innerHTML=faceA();$('f2').innerHTML=''}
  else{$('f1').innerHTML=faceB(MR,'cara A · el ahora','r');$('f2').innerHTML=faceB(MB,'cara B · lo que queda','b')}
  st.classList.add('drag');apply();void st.offsetWidth;st.classList.remove('drag');
  $('lh').textContent=S.mode==='A'?'Las capas de A':'Las capas de B';
  $('layers').innerHTML=LAY[S.mode].map(r=>`<li><span class="sw" style="background:${r[0]}"></span><span><b>${r[1]}</b>${r[2]}</span></li>`).join('');
- $('hint').textContent=S.mode==='A'?'Arrastra el disco para cambiar de etapa. La pestaña negra gira el filtro: la mica roja muestra el ahora; la azul, lo que queda.':'Arrastra el disco para cambiar de etapa. Doble clic en la rueda para darla vuelta.'}
+ $('hint').textContent=S.mode==='A'?'Arrastra el disco para cambiar de etapa. La pestaña negra cambia la mica.':'Arrastra el disco para cambiar de etapa. Doble clic para dar vuelta la rueda.'}
 function apply(){
  document.querySelectorAll('.cd').forEach(g=>g.style.transform=`rotate(${S.rot}deg)`);
  document.querySelectorAll('.fd').forEach(g=>g.setAttribute('transform',`rotate(${S.fr} 300 300)`));
