@@ -18,6 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hand,h1,h2,h3{font-family:"Patrick Hand","Comic Neue",cursive;font-weight:400;line-height:1.05;margin:0;letter-spacing:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -102,8 +103,8 @@ button:focus-visible,.link:focus-visible{outline:3px dashed var(--ochre)!importa
 .refs ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
 .refs i{color:var(--ink)}
 footer{border-top:2px dashed var(--line)}
-@media(max-width:900px){.spread{grid-template-columns:minmax(0,1fr);row-gap:22px}.pg{padding-inline:0}.left{order:2}.right{display:contents}.right header{order:1;padding:0 0 12px}.right>:not(header){order:3}.spread::before{display:none}.right{padding-top:0}.grid3,.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child,.refs>:first-child{grid-column:1/-1}}
-@media(max-width:600px){.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:0}.note{width:40%}}
+@media(max-width:900px){.spread{grid-template-columns:minmax(0,1fr);row-gap:22px}.pg{padding-inline:0}.left{order:2}.right{display:contents}.right header{order:1;padding:0 0 12px}.read{order:3}.time{order:4}.nav{order:5}.props{order:6}.hint{order:7}#pk{order:8}.sp{display:none}.spread::before{display:none}.right{padding-top:0}.grid3,.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child,.refs>:first-child{grid-column:1/-1}}
+@media(max-width:600px){.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:0}.note{width:44%;top:-2%;left:14px;font-size:15px}.note svg{width:50%}.art{width:calc(100% + 24px);margin-inline:-12px}.stage{inset:6% 3% 0}.read h2{margin-bottom:10px}.leaf{width:30px}.edh{margin-bottom:6px}}
 </style>
 </head>
 <body>
