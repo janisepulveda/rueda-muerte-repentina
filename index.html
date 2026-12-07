@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rueda muerte repentina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE  suave y honesta, como un libro álbum que se lee acompañado
+   IDEA   una doble página de libro ilustrado: a la izquierda la rueda-objeto, a la derecha el texto que revela
+   PICTURE la rueda de cartulina con trazo a mano, hojas de papel recortado cayendo, una nota manuscrita que invita a girar
+   COLOUR papel sin estucar, tinta carbón, ocre, salvia y rosa apagados; rojo y azul solo en las micas
+   TYPE   Patrick Hand (letra a mano) + Nunito (redonda, legible)
+   LAYOUT doble página con lomo al centro; en móvil una sola página: título, rueda, texto, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#22201c);--card:light-dark(#faf8f4,#2b2824);--ink:light-dark(#2e2a26,#efe7da);--mute:light-dark(#6e665d,#b3aa9d);--line:light-dark(#e4ddd2,#47413a);--ochre:#d6a23f;--sage:#8ea487;--rose:#df9e93;--red:#d8382f;--blue:#2f55c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hand,h1,h2,h3{font-family:"Patrick Hand","Comic Neue",cursive;font-weight:400;line-height:1.05;margin:0;letter-spacing:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.spread::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(80,60,40,.07) 45%,rgba(80,60,40,.13) 50%,rgba(80,60,40,.07) 55%,transparent);pointer-events:none}
+.pg{padding:clamp(8px,2vw,24px) clamp(16px,4vw,64px)}
+.left{display:grid;align-content:center}
+h1{font-size:clamp(38px,4.6vw,58px)}
+.lede{margin:10px 0 0;color:var(--mute);max-width:36ch}
+.art{position:relative;width:min(100%,640px);aspect-ratio:1;margin:0 auto}
+.deco{position:absolute;pointer-events:none}
+.note{left:-2%;top:0;width:34%;font-family:"Patrick Hand",cursive;font-size:clamp(17px,1.7vw,21px);color:var(--mute);line-height:1.1}
+.note svg{display:block;width:70%;margin:4px 0 0 30%;overflow:visible}
+.leaf{width:clamp(34px,5vw,56px)}
+.stage{position:absolute;inset:7%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;perspective:1800px;border-radius:50%}
+.stage:focus-visible{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ink)}
+.stage.drag{cursor:grabbing}
+.shadow{position:absolute;inset:3%;border-radius:50%;box-shadow:6px 14px 0 rgba(90,70,50,.13);}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face svg{width:100%;height:100%;display:block;overflow:visible}
+.face svg text{pointer-events:none}
+.cd{transform-box:view-box;transform-origin:300px 300px;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.drag .cd{transition:none}
+.cover,.mica{transition:opacity .5s}
+.peek .cover{opacity:.08}
+.peek .mica{opacity:0}
+.tab{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card,.cd,.cover,.mica{transition:none}}
+.right{display:grid;align-content:center;gap:24px}
+.right header{border-bottom:2px dashed var(--line);padding-bottom:20px}
+.props{display:flex;flex-wrap:wrap;gap:8px}
+.wob{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+.props button,.time button{all:unset;cursor:pointer;padding:8px 16px;min-height:28px;font-size:16px;font-weight:600;color:var(--mute);border:2px solid transparent;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+.props button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--card)}
+button:focus-visible,.link:focus-visible{outline:3px dashed var(--ochre)!important;outline-offset:3px}
+.read small{font-family:"Patrick Hand",cursive;font-size:22px;color:var(--mute)}
+.read h2{font-size:clamp(42px,4.4vw,60px);margin:0 0 16px}
+.quote{font-size:clamp(22px,2.2vw,27px);line-height:1.4;font-weight:600;margin:0;max-width:22ch;min-height:4.2em;position:relative;padding-top:18px}
+.quote::before{content:"";position:absolute;left:0;top:0;width:64px;height:8px;border-radius:6px 2px 7px 3px;background:var(--red);opacity:.85;transform:rotate(-2deg)}
+.quote.q::before{background:var(--blue)}
+.quote.p{color:var(--mute);font-weight:400;font-size:19px}
+.quote.p::before{background:var(--line)}
+.time{display:flex;flex-wrap:wrap;gap:10px}
+.time button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-color:var(--line);color:var(--ink);background:var(--card);font-size:17px}
+.time button i{width:14px;height:14px;border-radius:50% 45% 55% 50%;background:var(--red)}
+.time button+button i{background:var(--blue)}
+.time button[aria-pressed=true]{border-color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.nav{display:flex;align-items:center;gap:12px}
+.nav>button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;font-family:"Patrick Hand",cursive;font-size:26px;border:2px solid var(--ink);border-radius:52% 48% 50% 50%/48% 52% 50% 50%;background:var(--card)}
+.dots{display:flex;gap:clamp(2px,1vw,10px);flex:1;justify-content:center}
+.dots button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;font-family:"Patrick Hand",cursive;font-size:19px;color:var(--mute);border-radius:50% 45% 52% 48%}
+.dots button[aria-current=true]{background:var(--ochre);color:#2e2a26}
+.hint{color:var(--mute);font-size:15px;margin:0}
+.link{all:unset;cursor:pointer;color:var(--mute);font-size:16px;text-decoration:underline wavy var(--ochre);text-underline-offset:5px;justify-self:start;min-height:24px}
+.link:hover{color:var(--ink)}
+.low h2{font-size:clamp(30px,3vw,40px);margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,52px)}
+.box{background:var(--card);padding:22px 24px;border:2px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.layer{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.layer li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:16px;color:var(--mute)}
+.layer b,.tips b{color:var(--ink);font-weight:700}
+.layer b{display:block}
+.sw{width:30px;height:30px;border:2px solid var(--ink);border-radius:50% 44% 52% 47%;margin-top:2px}
+.tips{display:grid;gap:14px}
+.tips p{margin:0;font-size:16px;color:var(--mute)}
+.ed{display:grid;gap:12px;margin-top:16px}
+.row{display:grid;grid-template-columns:30px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.row>span{font-family:"Patrick Hand",cursive;font-size:24px;color:var(--mute);padding-top:2px}
+.row input,.row textarea{font:16px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px 4px 12px 5px;padding:9px 11px;width:100%;resize:vertical}
+.row textarea.a{border-left-color:var(--red)}
+.row textarea.q{border-left-color:var(--blue)}
+.row input:focus,.row textarea:focus{outline:none;border-color:var(--ink)}
+.heads{font-size:14px;color:var(--mute);font-weight:600}
+.small{font-size:15px;color:var(--mute);margin:0}
+.edh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);font-size:15px;color:var(--mute)}
+.refs h3{font-size:24px;color:var(--ink);margin-bottom:8px}
+.refs ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.refs i{color:var(--ink)}
+footer{border-top:2px dashed var(--line)}
+@media(max-width:900px){.spread{grid-template-columns:minmax(0,1fr);row-gap:22px}.pg{padding-inline:0}.left{order:2}.right{display:contents}.right header{order:1;padding:0 0 12px}.right>:not(header){order:3}.spread::before{display:none}.right{padding-top:0}.grid3,.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child,.refs>:first-child{grid-column:1/-1}}
+@media(max-width:600px){.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:0}.note{width:40%}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap spread">
+<div class="pg left">
+<div class="art">
+<div class="deco note" aria-hidden="true">gírala despacito,<br>con la mano
+<svg viewBox="0 0 100 60"><path d="M6 6C30 8 52 18 66 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M56 40l11 6 2-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<svg class="deco leaf" style="right:3%;top:4%;transform:rotate(28deg)" viewBox="-24 -30 48 60" aria-hidden="true"><path d="M0-26C16-12 15 12 0 26-15 12-16-12 0-26Z" fill="#8ea487"/><path d="M0-20V24M0-4l8-7M0 6l-8-7M0 14l7-6" stroke="#5f7559" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+<svg class="deco leaf" style="right:-1%;top:16%;width:clamp(22px,3vw,34px);transform:rotate(-40deg)" viewBox="-24 -30 48 60" aria-hidden="true"><path d="M0-26C16-12 15 12 0 26-15 12-16-12 0-26Z" fill="#df9e93"/><path d="M0-20V24" stroke="#b9736a" stroke-width="2" fill="none"/></svg>
+<svg class="deco leaf" style="left:1%;bottom:6%;transform:rotate(-70deg)" viewBox="-24 -30 48 60" aria-hidden="true"><path d="M0-26C16-12 15 12 0 26-15 12-16-12 0-26Z" fill="#d6a23f"/><path d="M0-20V24M0-2l8-7M0 8l-8-7" stroke="#a87b26" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+<svg class="deco leaf" style="right:6%;bottom:1%;width:clamp(26px,3.6vw,40px);transform:rotate(110deg)" viewBox="-24 -30 48 60" aria-hidden="true"><path d="M0-26C16-12 15 12 0 26-15 12-16-12 0-26Z" fill="#8ea487"/><path d="M0-20V24" stroke="#5f7559" stroke-width="2" fill="none"/></svg>
+<div class="stage" id="stage" tabindex="0" role="application" aria-label="Rueda. Flechas para cambiar de etapa, espacio para cambiar entre el ahora y lo que queda.">
+<div class="shadow"></div>
+<div class="card" id="card"><div class="face front" id="f1"></div><div class="face back" id="f2"></div></div>
+</div>
+</div>
+</div>
+<div class="pg right">
+<header><h1>Rueda para una muerte repentina</h1><p class="lede">Para acompañar el duelo de niñas y niños. La mica roja muestra el ahora; la azul, lo que queda.</p></header>
+<div class="props" role="group" aria-label="Propuesta">
+<button id="mA" aria-pressed="true">A · disco filtro</button>
+<button id="mB" aria-pressed="false">B · rueda de dos caras</button>
+</div>
+<div class="read" aria-live="polite">
+<small id="rs">1 de 6</small>
+<h2 id="rt">La noticia</h2>
+<p class="quote" id="rx"></p>
+</div>
+<div class="time" role="group" aria-label="Tiempo">
+<button id="tA" aria-pressed="true"><i></i>el ahora</button>
+<button id="tQ" aria-pressed="false"><i></i>lo que queda</button>
+</div>
+<div class="nav">
+<button id="prev" aria-label="Etapa anterior">‹</button>
+<div class="dots" id="dots"></div>
+<button id="next" aria-label="Etapa siguiente">›</button>
+</div>
+<p class="hint" id="hint"></p>
+<button class="link" id="pk">Levantar la tapa y ver el disco sin mica</button>
+</div>
+</div>
+</section>
+<section class="band low">
+<div class="wrap grid3">
+<div class="box">
+<h2 id="lh">Las capas de A</h2>
+<ul class="layer" id="layers"></ul>
+</div>
+<div>
+<h2>Para fabricarlo bien</h2>
+<div class="tips">
+<p><b>Sándwich, no cinta.</b> La mica va entre dos capas de cartulina con el mismo calado, pegadas con doble contacto.</p>
+<p><b>Filtros de iluminación.</b> Los acetatos para focos son más planos y saturados que la mica escolar, y esconden mejor el texto.</p>
+</div>
+</div>
+<div>
+<h2 class="sp">&nbsp;</h2>
+<div class="tips">
+<p><b>Nunca superponer.</b> Roja sobre azul da casi negro. En A, la línea entre mitades debe ser neta, sin traslape.</p>
+<p><b>Tira de prueba de tintas.</b> Bajo la mica roja se borra el texto rojo; bajo la azul, el azul. Prueben tonos antes de imprimir.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="band low">
+<div class="wrap">
+<div class="edh">
+<h2>Los textos de la rueda</h2>
+<button class="link" id="rst">Volver a los textos de ejemplo</button>
+</div>
+<p class="small">Los textos son de ejemplo, escritos siguiendo las guías de duelo infantil: palabras simples y verdaderas. Reemplácenlos por los suyos; se guardan en este navegador.</p>
+<div class="ed" id="ed"></div>
+</div>
+</section>
+<footer class="band">
+<div class="wrap refs">
+<div>
+<h3>Libros álbum</h3>
+<ul><li><i>El pato, la muerte y el tulipán</i>, Wolf Erlbruch</li><li><i>Vacío</i>, Anna Llenas</li><li><i>¿Así es la muerte?</i>, Ellen Duthie, Anna Juan Cantavella y Andrea Antinori</li><li><i>El corazón y la botella</i>, Oliver Jeffers</li><li><i>Es así</i>, Paloma Valdivia</li></ul>
+</div>
+<div>
+<h3>Diseño y experiencia</h3>
+<ul><li>Wonder Ponder, cajas-objeto ilustradas</li><li>Mi Cuaderno de Duelo</li><li>Diseño para el duelo, Universidad de Chile / Revista Economía Creativa</li></ul>
+</div>
+<div>
+<h3>Guías y protocolos</h3>
+<ul><li>Fundación Mario Losantos del Campo, <i>Hablemos de duelo</i></li><li>Centro Integrativo del Duelo · Fundación Pon El Hombro</li><li>Subsecretaría de Educación Parvularia · Chile Crece Contigo</li><li>UNICEF · Hospital Sant Joan de Déu · Cuadernos de Crisis</li></ul>
+</div>
+</div>
+</footer>
+<script>
+{
+const N=6,HA=30,R1=96,R2=256,RC=264,RD=294,RF=260,STEP=360/N;
+const INK='#2e2a26',PINK='#f0503c',CORN='#2468f0',PAPER='#fdfaf3',MR='#f0141e',MB='#1428eb';
+const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const mul=(a,f)=>'#'+hx(a).map((v,k)=>Math.round(v*hx(f)[k]/255).toString(16).padStart(2,'0')).join('');
+const pal=f=>f?{p:mul(PAPER,f),i:mul(INK,f),r:mul(PINK,f),b:mul(CORN,f)}:{p:PAPER,i:INK,r:PINK,b:CORN};
+const SAMPLE=[
+['La noticia','Pasó algo muy triste y de repente. Puedes llorar, preguntar o quedarte en silencio.','Siempre te vamos a decir la verdad, con palabras simples.'],
+['Los primeros días','Tu cuerpo puede sentirse raro: cansado, con hambre o sin ganas.','Lo que sientes va cambiando. No siempre va a doler así.'],
+['La despedida','Puedes ir a despedirte, hacer un dibujo o elegir no ir.','Despedirse es otra forma de seguir queriendo.'],
+['Volver al colegio','Puedes contarle a tu profe lo que pasó, o pedir que alguien lo cuente.','Jugar y reírte también está permitido.'],
+['Los días especiales','Los cumpleaños y las fiestas pueden doler más.','Podemos inventar juntos una forma de recordar.'],
+['Con el tiempo','A veces la pena vuelve sin aviso. Es normal.','Lo que quisimos sigue con nosotros.']];
+let data;
+try{data=JSON.parse(localStorage.getItem('rueda-textos-2'))}catch(e){}
+if(!Array.isArray(data)||data.length!==N)data=SAMPLE.map(r=>r.slice());
+const $=id=>document.getElementById(id);
+const st=$('stage');
+const S={mode:'A',rot:0,fr:0,flip:false,peek:false};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=(r,d)=>{const a=d*Math.PI/180;return (300+r*Math.sin(a)).toFixed(2)+' '+(300-r*Math.cos(a)).toFixed(2)};
+const fan=(a,b,h)=>`M${P(b,-h)}A${b} ${b} 0 0 1 ${P(b,h)}L${P(a,h)}A${a} ${a} 0 0 0 ${P(a,-h)}Z`;
+const circ=r=>`M${300-r} 300a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const SL=[210,190,170,150,130,110];
+const cap=r=>Math.max(8,Math.floor(2*r*Math.tan((HA-3)*Math.PI/180)/8.4));
+function wrap(t){const w=String(t).trim().split(/\s+/),out=[];let i=0;
+ for(const r of SL){if(i>=w.length)break;let l=w[i++];const m=cap(r);while(i<w.length&&(l+' '+w[i]).length<=m)l+=' '+w[i++];out.push(l)}
+ if(i<w.length&&out.length)out[out.length-1]+='…';return out}
+const lines=(arr,c)=>{const o=Math.floor((SL.length-arr.length)/2);return arr.map((l,k)=>`<text x="300" y="${300-SL[k+o]+5}" text-anchor="middle" font-family="Nunito" font-size="16" font-weight="700" fill="${c}">${esc(l)}</text>`).join('')};
+function content(p,f){const c=pal(f);
+ let s=`<g class="cd"><circle cx="300" cy="300" r="${RD}" fill="${c.p}" stroke="${c.i}" stroke-width="2"/>`;
+ data.forEach((d,i)=>{
+  s+=`<g transform="rotate(${i*STEP} 300 300)"><path d="M${P(RD-2,STEP/2)}L${P(RC+4,STEP/2)}" stroke="${c.i}" stroke-width="1.6" stroke-linecap="round"/>`;
+  s+=`<path id="${p}r${i}" d="M${P(276,-28)}A276 276 0 0 1 ${P(276,28)}" fill="none"/><text font-family="Patrick Hand" font-size="17" fill="${c.i}"><textPath href="#${p}r${i}" startOffset="50%" text-anchor="middle">${i+1} · ${esc(d[0])}</textPath></text>`;
+  s+=`<text x="300" y="${300-233}" text-anchor="middle" font-family="Patrick Hand" font-size="25" fill="${c.i}">${esc(d[0])}</text>`;
+  s+=`<g style="isolation:isolate">${lines(wrap(d[1]),c.b)}<g style="mix-blend-mode:multiply">${lines(wrap(d[2]),c.r)}</g></g></g>`});
+ return s+'</g>'}
+function cover(p,label){
+ const dots=[...Array(22)].map((_,k)=>{const a=40+k*(280/21),r=244+((k*37)%9)-4;const [x,y]=P(r,a).split(' ');return `<circle cx="${x}" cy="${y}" r="${2+(k%3)}" fill="${['#d6a23f','#8ea487','#df9e93'][k%3]}"/>`}).join('');
+ return `<g class="cover"><path d="${circ(RC)}${fan(R1,R2,HA)}" fill-rule="evenodd" fill="#f6efe1"/>
+ <g filter="url(#${p}wb)" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"><path d="${circ(RC)}"/><path d="${fan(R1,R2,HA)}"/></g>
+ <g filter="url(#${p}wb)">${dots}</g>
+ <path d="M${P(RC-2,-5)}L${P(RC+12,0)}L${P(RC-2,5)}Z" fill="${INK}"/>
+ <path id="${p}bt" d="M${P(212,-118)}A212 212 0 0 0 ${P(212,118)}" fill="none"/>
+ <text font-family="Patrick Hand" font-size="26" fill="${INK}"><textPath href="#${p}bt" startOffset="50%" text-anchor="middle">rueda para una muerte repentina</textPath></text>
+ <text x="300" y="350" text-anchor="middle" font-family="Patrick Hand" font-size="19" fill="#7a7065">gira el disco de abajo</text>
+ ${label?`<text x="300" y="398" text-anchor="middle" font-family="Patrick Hand" font-size="24" fill="${INK}">${label}</text>`:''}
+ <circle cx="300" cy="300" r="11" fill="#d6a23f" stroke="${INK}" stroke-width="2"/><circle cx="297" cy="297" r="3" fill="#f6e3b4"/></g>`}
+const defs=(p,x='')=>`<defs>${x}<filter id="${p}wb" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<linearGradient id="${p}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+const mk=(id,body)=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="640" height="640">${body}</mask>`;
+const half=(c,sw)=>`<path d="M${300-RF} 300A${RF} ${RF} 0 0 ${sw} ${300+RF} 300Z" fill="${c}"/>`;
+const win=p=>mk(p+'w',`<path d="${fan(R1,R2,HA)}" fill="#fff"/>`);
+const hm=(id,sw)=>mk(id,`<g class="fd">${half('#fff',sw)}</g>`);
+const filtered=(p,f,m)=>`<g ${m?`mask="url(#${m})"`:''}><g mask="url(#${p}w)">${content(p+f.slice(1),f)}</g></g>`;
+const gloss=p=>`<path d="${fan(R1,R2,HA)}" fill="url(#${p}gl)"/>`;
+function faceA(){const p='a';
+ return `<svg viewBox="-20 -20 640 640" aria-hidden="true">${defs(p,win(p)+hm(p+'hr',1)+hm(p+'hb',0))}${content(p)}
+ <g class="mica">${filtered(p,MR,p+'hr')}${filtered(p,MB,p+'hb')}${gloss(p)}</g>
+ ${cover(p,'')}
+ <g class="fd"><g class="tab"><path d="M${300+RF-8} 300L${300+RC+4} 280C${300+RC+20} 278 ${300+RC+40} 277 ${300+RC+46} 284C${300+RC+52} 292 ${300+RC+52} 310 ${300+RC+45} 317C${300+RC+38} 323 ${300+RC+18} 321 ${300+RC+4} 320Z" fill="${INK}"/>
+ <rect x="${300+RC+10}" y="289" width="6" height="11" rx="2" fill="${MR}"/><rect x="${300+RC+10}" y="300" width="6" height="11" rx="2" fill="${MB}"/>
+ <text x="${300+RC+32}" y="305" text-anchor="middle" font-family="Patrick Hand" font-size="17" fill="#fff">gira</text></g></g></svg>`}
+function faceB(c,label,p){
+ return `<svg viewBox="-20 -20 640 640" aria-hidden="true">${defs(p,win(p))}${content(p)}
+ <g class="mica">${filtered(p,c)}${gloss(p)}</g>${cover(p,label)}</svg>`}
+const idx=()=>((Math.round(-S.rot/STEP)%N)+N)%N;
+const later=()=>S.mode==='A'?(((Math.round(S.fr/180)%2)+2)%2===1):S.flip;
+const LAY={A:[['#f6efe1','1 · Tapa','Cartulina con la ventana calada.'],['linear-gradient(#f0141e 50%,#1428eb 50%)','2 · Disco filtro','Mica mitad roja, mitad azul. Una pestaña lo gira media vuelta.'],['#fdfaf3','3 · Contenido','Texto rojo y azul impresos uno encima del otro.'],['#d6a23f','Remache','Común a las tres capas.']],
+ B:[['#f0141e','Tapa A','Mica roja fija en la ventana. Cartulina gruesa y opaca.'],['#fdfaf3','Contenido','Impreso por ambos lados: el ahora y lo que queda.'],['#1428eb','Tapa B','Mica azul fija en la ventana.'],['#d6a23f','Remache','El mismo de siempre. El después está, literalmente, al otro lado.']]};
+function build(){
+ if(S.mode==='A'){$('f1').innerHTML=faceA();$('f2').innerHTML=''}
+ else{$('f1').innerHTML=faceB(MR,'cara A · el ahora','r');$('f2').innerHTML=faceB(MB,'cara B · lo que queda','b')}
+ st.classList.add('drag');apply();void st.offsetWidth;st.classList.remove('drag');
+ $('lh').textContent=S.mode==='A'?'Las capas de A':'Las capas de B';
+ $('layers').innerHTML=LAY[S.mode].map(r=>`<li><span class="sw" style="background:${r[0]}"></span><span><b>${r[1]}</b>${r[2]}</span></li>`).join('');
+ $('hint').textContent=S.mode==='A'?'Arrastra el disco para cambiar de etapa. La pestaña negra gira el filtro.':'Arrastra el disco para cambiar de etapa. Doble clic en la rueda para darla vuelta.'}
+function apply(){
+ document.querySelectorAll('.cd').forEach(g=>g.style.transform=`rotate(${S.rot}deg)`);
+ document.querySelectorAll('.fd').forEach(g=>g.setAttribute('transform',`rotate(${S.fr} 300 300)`));
+ $('card').classList.toggle('flip',S.mode==='B'&&S.flip);
+ st.classList.toggle('peek',S.peek);
+ const i=idx(),q=later(),d=data[i],x=$('rx');
+ $('rs').textContent=`${i+1} de ${N}`;$('rt').textContent=d[0];
+ x.textContent=S.peek?'Sin mica, las dos frases se enciman y no se puede leer ninguna.':(q?d[2]:d[1]);
+ x.className='quote'+(S.peek?' p':q?' q':'');
+ $('tA').setAttribute('aria-pressed',!q);$('tQ').setAttribute('aria-pressed',q);
+ [...$('dots').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+ $('mA').setAttribute('aria-pressed',S.mode==='A');$('mB').setAttribute('aria-pressed',S.mode==='B');
+ $('pk').textContent=S.peek?'Volver a poner la tapa':'Levantar la tapa y ver el disco sin mica'}
+function go(i){S.rot=Math.round(S.rot/STEP)*STEP;const c=idx();let d=((i-c)%N+N)%N;if(d>N/2)d-=N;S.rot-=d*STEP;apply()}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let anim=0;
+function tween(to){const from=S.fr,t0=performance.now(),id=++anim;if(RM){S.fr=to;apply();return}
+ const f=t=>{if(id!==anim)return;const k=Math.min(1,(t-t0)/650),e=1-(1-k)**3;S.fr=from+(to-from)*e;apply();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function toggle(){if(S.mode==='A')tween(Math.round(S.fr/180)*180+180);else{S.flip=!S.flip;apply()}}
+const setTime=q=>{if(later()!==q)toggle()};
+$('dots').innerHTML=data.map((_,k)=>`<button aria-label="Etapa ${k+1}">${k+1}</button>`).join('');
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...b.parentNode.children].indexOf(b))});
+$('prev').onclick=()=>go((idx()+N-1)%N);$('next').onclick=()=>go((idx()+1)%N);
+$('tA').onclick=()=>setTime(false);$('tQ').onclick=()=>setTime(true);
+$('pk').onclick=()=>{S.peek=!S.peek;apply()};
+$('mA').onclick=()=>{if(S.mode!=='A'){const q=later();S.mode='A';S.flip=false;S.fr=q?180:0;build()}};
+$('mB').onclick=()=>{if(S.mode!=='B'){const q=later();S.mode='B';S.fr=0;S.flip=q;build()}};
+let drag=null;
+const ang=e=>{const r=st.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
+st.addEventListener('pointerdown',e=>{e.preventDefault();st.focus({preventScroll:true});anim++;drag={tab:!!e.target.closest('.tab'),a:ang(e),moved:0};st.setPointerCapture(e.pointerId);st.classList.add('drag')});
+st.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.a;d=((d+540)%360)-180;drag.a=a;drag.moved+=Math.abs(d);
+ if(S.mode==='B'&&S.flip)d=-d;if(drag.tab)S.fr+=d;else S.rot+=d;apply()});
+const end=()=>{if(!drag)return;st.classList.remove('drag');
+ if(drag.tab){if(drag.moved<4)toggle();else tween(Math.round(S.fr/180)*180)}else{S.rot=Math.round(S.rot/STEP)*STEP;apply()}drag=null};
+st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+st.addEventListener('dblclick',()=>{if(S.mode==='B')toggle()});
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go((idx()+1)%N);e.preventDefault()}else if(e.key==='ArrowLeft'){go((idx()+N-1)%N);e.preventDefault()}else if(e.key===' '||e.key==='Enter'){toggle();e.preventDefault()}});
+function editor(){$('ed').innerHTML=`<div class="row heads"><span></span><span>Etapa</span><span>El ahora · mica roja</span><span>Lo que queda · mica azul</span></div>`+data.map((d,i)=>`<div class="row"><span>${i+1}</span><input id="t${i}" data-i="${i}" data-k="0" aria-label="Etapa ${i+1}" value="${esc(d[0])}"><textarea class="a" id="a${i}" data-i="${i}" data-k="1" rows="2" aria-label="El ahora, etapa ${i+1}">${esc(d[1])}</textarea><textarea class="q" id="q${i}" data-i="${i}" data-k="2" rows="2" aria-label="Lo que queda, etapa ${i+1}">${esc(d[2])}</textarea></div>`).join('')}
+let tm;
+$('ed').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;data[+t.dataset.i][+t.dataset.k]=t.value;
+ try{localStorage.setItem('rueda-textos-2',JSON.stringify(data))}catch(_){}
+ clearTimeout(tm);tm=setTimeout(()=>{go(+t.dataset.i);build()},250)});
+$('rst').onclick=()=>{data=SAMPLE.map(r=>r.slice());try{localStorage.removeItem('rueda-textos-2')}catch(_){}editor();build()};
+editor();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(build);build();
+}
+</script>
+</body>
+</html>
