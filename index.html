@@ -133,7 +133,7 @@ h1{font-size:clamp(34px,3.2vw,46px)}
 .time button{min-height:42px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}}
 @media(max-width:900px){.first::before{inset:0}.read{position:relative}.flower{width:120px}.nav,.foot{max-width:none}.spread{grid-template-columns:minmax(0,1fr);row-gap:22px}.pg{padding-inline:0}.left{order:2}.right{display:contents}.right header{order:1;padding:0 0 12px}.read{order:3}.time{order:4}.nav{order:5}.props{order:6}.foot{order:7;display:grid;gap:14px}.sp{display:none}.spread::before{display:none}.right{padding-top:0}.grid3,.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child,.refs>:first-child{grid-column:1/-1}}
-@media(max-width:600px){.read{display:grid;grid-template-columns:minmax(0,1fr) 92px;column-gap:10px;align-items:end}.read>small,.read>h2{grid-column:1/-1}.flower{display:block;position:static;width:92px;grid-column:2;grid-row:3;margin-bottom:-6px}.read .quote{font-size:20px;min-height:calc(7em + 18px)}.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:calc(5.7em + 18px)}.note{width:44%;top:-2%;left:14px;font-size:15px}.note svg{width:50%}.art{width:calc(100% + 24px);margin-inline:-12px}.stage{inset:6% 3% 0}.read h2{margin-bottom:10px}.leaf{width:30px}.edh{margin-bottom:6px}}
+@media(max-width:600px){.right header{display:grid;grid-template-columns:minmax(0,1fr) 100px;column-gap:8px;align-items:end}.right header>h1,.right header>.lede{grid-column:1}.right header .flower{position:static;display:block;width:100px;grid-column:2;grid-row:1/span 2;align-self:end}.pg{padding-inline:0}.props{gap:4px}.props button{padding:8px 11px;font-size:15px}.grid3,.refs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.heads{display:none}.quote{min-height:calc(5.7em + 18px)}.note{width:44%;top:-2%;left:14px;font-size:15px}.note svg{width:50%}.art{width:calc(100% + 24px);margin-inline:-12px}.stage{inset:6% 3% 0}.read h2{margin-bottom:10px}.leaf{width:30px}.edh{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -154,7 +154,7 @@ h1{font-size:clamp(34px,3.2vw,46px)}
 </div>
 </div>
 <div class="pg right">
-<header><h1>Rueda para una muerte repentina</h1><p class="lede">Para acompañar el duelo de niñas y niños.</p></header>
+<header id="hdr"><h1>Rueda para una muerte repentina</h1><p class="lede">Para acompañar el duelo de niñas y niños.</p></header>
 <div class="props" role="group" aria-label="Propuesta">
 <button id="mA" aria-pressed="true">A · disco filtro</button>
 <button id="mB" aria-pressed="false">B · dos caras</button>
@@ -364,6 +364,7 @@ $('ed').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)retur
  clearTimeout(tm);tm=setTimeout(()=>{go(+t.dataset.i);build()},250)});
 $('rst').onclick=()=>{data=SAMPLE.map(r=>r.slice());try{localStorage.removeItem('rueda-textos-2')}catch(_){}editor();build()};
 editor();
+{const mq=matchMedia('(max-width:600px)'),place=()=>{const f=$('flower'),t=mq.matches?$('hdr'):document.querySelector('.read');if(f.parentNode!==t)t.appendChild(f)};place();mq.addEventListener('change',place)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(build);build();
 }
 </script>
